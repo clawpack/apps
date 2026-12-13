@@ -41,7 +41,7 @@ jobs:
         # specific to clawpack/apps:
         run: |
             pip install -r requirements.txt
-            pip install --src=${{ github.workspace }} --user --no-build-isolation -e git+https://github.com/clawpack/clawpack.git@v5.14.0#egg=clawpack
+            pip install --src=${{ github.workspace }} --user --no-build-isolation -e git+https://github.com/clawpack/clawpack.git@v5.15.0#egg=clawpack
             ls -la ${{ github.workspace }}
 
       - name: Build HTML Assets
