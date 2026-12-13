@@ -38,8 +38,10 @@ project:
             - file: notebooks/geoclaw/topotools_examples.ipynb
             - file: notebooks/geoclaw/TopoFileDemo.ipynb
             - file: notebooks/geoclaw/chile2010a/chile2010a.ipynb
+            - file: notebooks/geoclaw/chile2010b/chile2010b.ipynb
     - title: Resources
       children:
+        - file: docs/howto_build.md
         - file: docs/biblio.md
 site:
   options:

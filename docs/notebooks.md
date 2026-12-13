@@ -9,32 +9,24 @@ with some plots, but to actually run the code yourself you should
 clone the apps repository.  Or you can download individual notebooks using
 the download button at the top of the page.
 
-**Version:** Most of these notebooks now work with Clawpack 5.14.0.
 
 **Finding the notebooks:** The links below are to html rendered versions
 of the notebooks. See the beginning of each notebook for information
 on where to find the original `.ipynb` file. Many of them are in the
 apps repository, in some subdirectory of `$CLAW/apps/notebooks`.
 
+For information on how to build this jupyter book locally, and how it gets
+published on github, see [](#howto_build)
+
 If you have used Clawpack with the Jupyter notebook and would like
 to submit your notebook for inclusion, please send us a link or
 submit a pull request to the apps repository.
 
-:::{warning}
-The notebooks are not rendering properly on Github, so the output will not
-be seen.
+**Version:** 
+  - Some of these notebooks now work with Clawpack 5.15.0.
+  - This is under development and some notebooks below are broken, or at
+    least not rendering properly on Github.
 
-You can run them locally via:
-    
-    git clone https://github.com/rjleveque/apps.git
-    cd apps
-    git fetch origin jupyter-book:jupyter-book
-    git checkout jupyter-book
-    jupyter book start --execute
-
-but some of the visclaw notebooks throw errors due to sample data files not
-being found.  Work in Progress.
-:::
 
 (notebooks_pyclaw)=
 ## Examples using PyClaw
@@ -48,6 +40,7 @@ being found.  Work in Progress.
 ## Examples using GeoClaw
 
 - [`$CLAW/apps/notebooks/geoclaw/topotools_examples.ipynb`](../notebooks/geoclaw/topotools_examples.ipynb)
+- [`$CLAW/apps/notebooks/geoclaw/TopoFileDemo.ipynb`](../notebooks/geoclaw/TopoFileDemo.ipynb)
 
 (notebooks_visclaw)=
 ## Examples using VisClaw
