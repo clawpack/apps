@@ -14,3 +14,4 @@ ipywidgets
 ffmpeg
 meson-python
 bokeh
+xarray

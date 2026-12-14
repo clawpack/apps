@@ -3,52 +3,32 @@
 
 The Jupyter notebook is a very nice platform for illustrating Clawpack examples.
 
-The links below will take you to static view of several notebooks
-as html files. You can also play animations in them and interact
+The links in the table of contents to the left
+will take you to static view of several
+notebooks as html files. You can also play animations in them and interact
 with some plots, but to actually run the code yourself you should
 clone the apps repository.  Or you can download individual notebooks using
-the download button at the top of the page.
+the download button at the top of the page.  Some notebooks may require
+additional files to run properly, in which case see the 
+beginning of each notebook for information
+on where to find the original `.ipynb` file and other associated files.
 
-
-**Finding the notebooks:** The links below are to html rendered versions
-of the notebooks. See the beginning of each notebook for information
-on where to find the original `.ipynb` file. Many of them are in the
-apps repository, in some subdirectory of `$CLAW/apps/notebooks`.
 
 For information on how to build this jupyter book locally, and how it gets
 published on github, see [](#howto_build)
 
 If you have used Clawpack with the Jupyter notebook and would like
 to submit your notebook for inclusion, please send us a link or
-submit a pull request to the apps repository.
+submit a pull request to the `apps` repository.
 
 **Version:** 
-  - Some of these notebooks now work with Clawpack 5.15.0.
-  - This is under development and some notebooks below are broken, or at
+  - Most of these notebooks now work with Clawpack 5.15.0 (2026-12-13).
+  - This is under development and some notebooks may be broken, or at
     least not rendering properly on Github.
 
 
-(notebooks_pyclaw)=
-## Examples using PyClaw
+## Other Notebooks
 
-(notebooks_amrclaw)=
-## Examples using AMRClaw
+Some notebooks not found in the `apps` repository can still be viewed in the
+original [Clawpack Gallery of Jupyter Notebooks](https://www.clawpack.org/gallery/notebooks.html). These will eventually be linked from here as well.
 
-- [`$CLAW/apps/notebooks/amrclaw/RuledRectangles.ipynb`](../notebooks/amrclaw/RuledRectangles.ipynb)
-
-(notebooks_geoclaw)=
-## Examples using GeoClaw
-
-- [`$CLAW/apps/notebooks/geoclaw/topotools_examples.ipynb`](../notebooks/geoclaw/topotools_examples.ipynb)
-- [`$CLAW/apps/notebooks/geoclaw/TopoFileDemo.ipynb`](../notebooks/geoclaw/TopoFileDemo.ipynb)
-
-(notebooks_visclaw)=
-## Examples using VisClaw
-
-- [`$CLAW/apps/notebooks/visclaw/gridtools.ipynb`](../notebooks/visclaw/gridtools.ipynb)
-- [`$CLAW/apps/notebooks/visclaw/pcolorcells.ipynb`](../notebooks/visclaw/pcolorcells.ipynb)
-- [`$CLAW/apps/notebooks/visclaw/animation_tools_demo.ipynb`](../notebooks/visclaw/animation_tools_demo.ipynb)
-
-:::{note}
-More to appear...
-:::
