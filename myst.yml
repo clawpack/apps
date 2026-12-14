@@ -38,6 +38,8 @@ project:
             - file: notebooks/geoclaw/topotools_examples.ipynb
             - file: notebooks/geoclaw/TopoFileDemo.ipynb
             - file: notebooks/geoclaw/dtopotools_examples.ipynb
+            - file: notebooks/geoclaw/Okada.ipynb
+            - file: notebooks/geoclaw/MarchingFront.ipynb
             - file: notebooks/geoclaw/ForceDry.ipynb
             - file: notebooks/geoclaw/IslandBuffering.ipynb
             - file: notebooks/geoclaw/MakeFlagregionsCoast.ipynb
