@@ -27,3 +27,20 @@ $> cd $CLAW  # or where ever you want apps to be
 $> git clone --recursive https://github.com/clawpack/apps
 ```
 
+## Jupyter notebooks
+
+Many Jupyter notebooks are found in the directory `notebooks`, and perhaps
+in other directories.  These are designed to illustrate Clawpack usage.
+
+Rendered versions of most notebooks from this repository (and some from
+other repositories, in some of their `examples`) can be found in the
+[Clawpack Gallery of Jupyter Notebooks](https://www.clawpack.org/gallery/notebooks.html).
+
+## Jupyter book
+
+Work is underway to create a Jupyter Book interface to these notebooks,
+and other related documentation written as MyST markdown files.
+This is work in progress, but a sample can currently be viewed at
+[rjleveque.github.io/apps](https://rjleveque.github.io/apps/docs/intro/).
+
+
