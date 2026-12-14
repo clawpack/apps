@@ -13,11 +13,10 @@ from __future__ import absolute_import
 import os
 import sys
 import datetime
-import gzip
 
 import numpy as np
 
-from clawpack.geoclaw.surge.storm import Storm
+from clawpack.geoclaw.met.storm import Storm
 import clawpack.clawutil as clawutil
 
 
@@ -392,7 +391,7 @@ def setgeo(rundata):
     # for topography, append lines of the form
     #   [topotype, minlevel, maxlevel, t1, t2, fname]
     clawutil.data.get_remote_file(
-           "http://www.columbia.edu/~ktm2132/bathy/gulf_caribbean.tt3.tar.bz2")
+           "https://depts.washington.edu/clawpack/geoclaw/topo/gulf_caribbean.tt3.tar.bz2")
     topo_path = os.path.join(scratch_dir, 'gulf_caribbean.tt3')
     topo_data.topofiles.append([3, 1, 5, rundata.clawdata.t0,
                                 rundata.clawdata.tfinal,
@@ -415,7 +414,7 @@ def setgeo(rundata):
 
 def set_storm(rundata):
 
-    data = rundata.surge_data
+    data = rundata.met_data
 
     # Source term controls
     data.wind_forcing = True
@@ -436,14 +435,10 @@ def set_storm(rundata):
                                          'katrina.storm'))
     
     # Convert ATCF data to GeoClaw format
-    clawutil.data.get_remote_file(
+    # get_remote_file decompresses the .gz and returns the path to the
+    # uncompressed file (by default in $CLAW/geoclaw/scratch)
+    atcf_path = clawutil.data.get_remote_file(
                    'http://ftp.nhc.noaa.gov/atcf/archive/2005/bal122005.dat.gz')
-    atcf_path = os.path.join(scratch_dir, "bal122005.dat")
-    # Note that the get_remote_file function does not support gzip files which
-    # are not also tar files.  The following code handles this
-    with gzip.open(".".join((atcf_path, 'gz')), 'rb') as atcf_file,    \
-            open(atcf_path, 'w') as atcf_unzipped_file:
-        atcf_unzipped_file.write(atcf_file.read().decode('ascii'))
 
 
     # Read in the newly downloaded and decompressed file

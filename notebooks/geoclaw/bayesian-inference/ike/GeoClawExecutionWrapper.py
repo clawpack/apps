@@ -4,7 +4,7 @@ import time
 import gzip
 from clawpack.clawutil.data import ClawRunData
 import clawpack.clawutil as clawutil
-from clawpack.geoclaw.surge.storm import Storm
+from clawpack.geoclaw.met.storm import Storm
 import setrun
 from get_hourly_gauge import Surge
 
@@ -75,7 +75,7 @@ class GeoClawExecutionWrapper(object):
         self.ike.write(path = self.storm_file, file_format='geoclaw')
         
         # execute job
-        job.rundata.surge_data.storm_file = self.storm_file
+        job.rundata.met_data.storm_file = self.storm_file
         controller = BatchController(jobs = [job])
         controller.wait = True
         controller.verbose = False

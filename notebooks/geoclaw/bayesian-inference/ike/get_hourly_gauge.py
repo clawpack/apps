@@ -1,5 +1,5 @@
 from clawpack.pyclaw.gauges import GaugeSolution
-from clawpack.geoclaw.surge.storm import Storm
+from clawpack.geoclaw.met.storm import Storm
 
 import os  
 import sys 

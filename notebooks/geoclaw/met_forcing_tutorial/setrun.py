@@ -113,22 +113,22 @@ def setrun(claw_pkg="geoclaw", forcing="holland80", topo_path="flat.tt3",
     rundata.gaugedata.aux_out_fields = [4, 5, 6]
 
     # --- Storm / met forcing, selected via the family + subtype API ---
-    surge_data = rundata.surge_data
-    surge_data.wind_forcing = True
-    surge_data.pressure_forcing = True
-    surge_data.drag_law = 1
-    surge_data.wind_index = 4           # 0-based -> Fortran 5 (u), 6 (v)
-    surge_data.pressure_index = 6       # 0-based -> Fortran 7 (pressure)
-    surge_data.display_landfall_time = False
-    surge_data.wind_refine = False
-    surge_data.R_refine = False
+    met_data = rundata.met_data
+    met_data.wind_forcing = True
+    met_data.pressure_forcing = True
+    met_data.drag_law = 1
+    met_data.wind_index = 4           # 0-based -> Fortran 5 (u), 6 (v)
+    met_data.pressure_index = 6       # 0-based -> Fortran 7 (pressure)
+    met_data.display_landfall_time = False
+    met_data.wind_refine = False
+    met_data.R_refine = False
     if forcing == "data":
-        surge_data.storm_family = "gridded"
-        surge_data.storm_subtype = "gridded"
+        met_data.storm_family = "gridded"
+        met_data.storm_subtype = "gridded"
     else:
-        surge_data.storm_family = "parametric"
-        surge_data.storm_subtype = forcing      # e.g. "holland80"
-    surge_data.storm_file = storm_path
+        met_data.storm_family = "parametric"
+        met_data.storm_subtype = forcing      # e.g. "holland80"
+    met_data.storm_file = storm_path
 
     return rundata
 
