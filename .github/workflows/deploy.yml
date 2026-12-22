@@ -1,0 +1,60 @@
+name: MyST GitHub Pages Deploy
+
+on:
+  # Trigger the workflow on push to main branch
+  push:
+    branches:
+      - jupyter-book
+
+env:
+  BASE_URL: /${{ github.event.repository.name }}
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy-book:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # steps copied from https://github.com/jupyter-book/jupyter-book/blob/main/.github/workflows/deploy.yml
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Setup Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: 22.x
+      - name: Install MyST Markdown & Deps
+        run: npm install
+        working-directory: docs
+      - name: Install dependencies
+        # specific to clawpack/apps:
+        run: |
+            pip install -r requirements.txt
+            pip install --src=${{ github.workspace }} --user --no-build-isolation -e git+https://github.com/clawpack/clawpack.git@v5.15.0#egg=clawpack
+            ls -la ${{ github.workspace }}
+
+      - name: Build HTML Assets
+        env:
+            CLAW: ${{ github.workspace }}/clawpack
+        run: |
+            echo CLAW=$CLAW
+            npx myst build --html --execute
+        working-directory: docs
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: "_build/html"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

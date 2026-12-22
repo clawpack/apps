@@ -1,0 +1,57 @@
+version: 1
+project:
+  title: clawpack-apps
+  authors:
+    - name: Clawpack Development Team
+  copyright: '2026'
+  github: clawpack/apps
+  bibliography:
+    - docs/references.bib
+  exports:
+    - format: pdf
+      template: plain_latex_book
+      output: exports/clawpack-apps.pdf
+  toc:
+    - file: docs/index.md
+    - title: Overview and introduction
+      children:
+        - file: docs/intro.md
+    - title: Jupyter notebooks
+      children:
+        - file: docs/notebooks.md
+        - title: pyclaw notebooks
+          children:
+            - file: notebooks/pyclaw/Acoustics-1D.ipynb
+            - file: notebooks/pyclaw/Quadrants.ipynb
+            - file: notebooks/pyclaw/Stegotons.ipynb
+            - file: notebooks/pyclaw/shallow_water_diffraction.ipynb
+        - title: visclaw notebooks
+          children:
+            - file: notebooks/visclaw/animation_tools_demo.ipynb
+            - file: notebooks/visclaw/gridtools.ipynb
+            - file: notebooks/visclaw/pcolorcells.ipynb
+        - title: amrclaw notebooks
+          children:
+            - file: notebooks/amrclaw/RuledRectangles.ipynb
+        - title: geoclaw notebooks
+          children:
+            - file: notebooks/geoclaw/topotools_examples.ipynb
+            - file: notebooks/geoclaw/TopoFileDemo.ipynb
+            - file: notebooks/geoclaw/dtopotools_examples.ipynb
+            - file: notebooks/geoclaw/Okada.ipynb
+            - file: notebooks/geoclaw/MarchingFront.ipynb
+            - file: notebooks/geoclaw/ForceDry.ipynb
+            - file: notebooks/geoclaw/IslandBuffering.ipynb
+            - file: notebooks/geoclaw/MakeFlagregionsCoast.ipynb
+            - file: notebooks/geoclaw/chile2010a/chile2010a.ipynb
+            - file: notebooks/geoclaw/chile2010b/chile2010b.ipynb
+    - title: Resources
+      children:
+        - file: docs/howto_build.md
+        - file: docs/biblio.md
+site:
+  options:
+    logo: images/clawlogo.jpg
+    favicon: images/clawicon.ico
+    folders: true
+  template: book-theme
